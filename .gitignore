@@ -1,0 +1,22 @@
+# ---- 构建产物 ----
+target/
+dist/
+backend/src/main/resources/static/
+frontend/node_modules/
+
+# ---- 运行时数据 ----
+uploads/
+backend/uploads/
+logs/
+*.log
+
+# ---- IDE 本地配置（仅保留运行配置）----
+.idea/*
+!.idea/runConfigurations/
+!.idea/runConfigurations/**
+*.iml
+.vscode/
+
+# ---- 系统文件 ----
+.DS_Store
+Thumbs.db

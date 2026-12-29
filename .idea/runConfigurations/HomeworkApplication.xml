@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="HomeworkApplication（启动并打开界面）" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.jxust.homework.HomeworkApplication" />
+    <module name="cs-homework" />
+    <envs>
+      <env name="APP_OPEN_BROWSER" value="true" />
+    </envs>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -160,7 +160,9 @@ docker compose up -d --build
 | backend | 8080 | 8081 | Spring Boot 服务 |
 | mysql | 3306 | 3308 | MySQL 8.0，首次启动自动执行 `db/` 下的初始化脚本 |
 
-启动完成后访问 <http://localhost:8082>，使用上表演示账号登录。数据库数据持久化在 `mysql-data` 卷，上传附件持久化在 `upload-data` 卷。
+启动完成后访问 <http://localhost:8082>，使用上表演示账号登录。后端容器内监听 8080 并映射到宿主机 8081，也可直接访问 <http://localhost:8081> 使用后端集成的界面。数据库数据持久化在 `mysql-data` 卷，上传附件持久化在 `upload-data` 卷。
+
+已在本机 Windows 11 + Docker Desktop（WSL2 后端，Docker Engine 29.10）实测：`docker compose up -d --build` 后 MySQL 健康检查通过，后端约 7 秒启动，三个容器均为运行状态，8081、8082 页面与接口可正常登录访问。首次构建会在容器内下载 Maven 依赖，耗时较长；如拉取基础镜像超时，可在 Docker Desktop 的 Docker Engine 配置中增加 `registry-mirrors`（例如 `https://docker.1ms.run`、`https://docker.m.daocloud.io`）后重启引擎。
 
 ## 七、接口约定
 

@@ -11,7 +11,7 @@ services:
       TZ: Asia/Shanghai
     command:
       - --character-set-server=utf8mb4
-      - --collation-server=utf8mb4_general_ci
+      - --collation-server=utf8mb4_unicode_ci
       - --default-time-zone=+08:00
     ports:
       - "3308:3306"

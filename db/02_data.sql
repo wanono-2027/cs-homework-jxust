@@ -5,6 +5,7 @@
 -- 本文件由系统当前数据导出，与运行截图、课程设计报告保持一致
 -- ============================================================
 USE `cs_homework`;
+SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 TRUNCATE TABLE `announcement`;
 TRUNCATE TABLE `submission`;

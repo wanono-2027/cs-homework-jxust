@@ -6,9 +6,11 @@
 
 CREATE DATABASE IF NOT EXISTS `cs_homework`
     DEFAULT CHARACTER SET utf8mb4
-    COLLATE utf8mb4_general_ci;
+    COLLATE utf8mb4_unicode_ci;
 
 USE `cs_homework`;
+
+SET NAMES utf8mb4;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `announcement`;
@@ -31,7 +33,7 @@ CREATE TABLE `major` (
     `create_time` DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     PRIMARY KEY (`id`),
     UNIQUE KEY `uk_major_code` (`code`)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '专业信息表';
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '专业信息表';
 
 -- 班级表
 CREATE TABLE `clazz` (
@@ -46,7 +48,7 @@ CREATE TABLE `clazz` (
     UNIQUE KEY `uk_clazz_code` (`code`),
     KEY `idx_clazz_major` (`major_id`),
     CONSTRAINT `fk_clazz_major` FOREIGN KEY (`major_id`) REFERENCES `major` (`id`)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '行政班级表';
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '行政班级表';
 
 -- 用户表（管理员/教师/学生）
 CREATE TABLE `sys_user` (
@@ -66,7 +68,7 @@ CREATE TABLE `sys_user` (
     KEY `idx_user_role` (`role`),
     KEY `idx_user_clazz` (`clazz_id`),
     CONSTRAINT `fk_user_clazz` FOREIGN KEY (`clazz_id`) REFERENCES `clazz` (`id`)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '系统用户表';
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '系统用户表';
 
 -- 课程表
 CREATE TABLE `course` (
@@ -87,7 +89,7 @@ CREATE TABLE `course` (
     KEY `idx_course_major` (`major_id`),
     CONSTRAINT `fk_course_teacher` FOREIGN KEY (`teacher_id`) REFERENCES `sys_user` (`id`),
     CONSTRAINT `fk_course_major` FOREIGN KEY (`major_id`) REFERENCES `major` (`id`)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '课程信息表';
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '课程信息表';
 
 -- 课程与班级的授课关系表
 CREATE TABLE `course_clazz` (
@@ -99,7 +101,7 @@ CREATE TABLE `course_clazz` (
     KEY `idx_cc_clazz` (`clazz_id`),
     CONSTRAINT `fk_cc_course` FOREIGN KEY (`course_id`) REFERENCES `course` (`id`) ON DELETE CASCADE,
     CONSTRAINT `fk_cc_clazz` FOREIGN KEY (`clazz_id`) REFERENCES `clazz` (`id`)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '课程授课班级关系表';
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '课程授课班级关系表';
 
 -- 作业表
 CREATE TABLE `assignment` (
@@ -121,7 +123,7 @@ CREATE TABLE `assignment` (
     KEY `idx_assignment_teacher` (`teacher_id`),
     CONSTRAINT `fk_assignment_course` FOREIGN KEY (`course_id`) REFERENCES `course` (`id`),
     CONSTRAINT `fk_assignment_teacher` FOREIGN KEY (`teacher_id`) REFERENCES `sys_user` (`id`)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '作业发布表';
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '作业发布表';
 
 -- 作业提交表
 CREATE TABLE `submission` (
@@ -142,7 +144,7 @@ CREATE TABLE `submission` (
     KEY `idx_submission_student` (`student_id`),
     CONSTRAINT `fk_submission_assignment` FOREIGN KEY (`assignment_id`) REFERENCES `assignment` (`id`) ON DELETE CASCADE,
     CONSTRAINT `fk_submission_student` FOREIGN KEY (`student_id`) REFERENCES `sys_user` (`id`)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '作业提交与批阅表';
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '作业提交与批阅表';
 
 -- 通知公告表
 CREATE TABLE `announcement` (
@@ -158,4 +160,4 @@ CREATE TABLE `announcement` (
     KEY `idx_announcement_course` (`course_id`),
     CONSTRAINT `fk_announcement_course` FOREIGN KEY (`course_id`) REFERENCES `course` (`id`) ON DELETE CASCADE,
     CONSTRAINT `fk_announcement_publisher` FOREIGN KEY (`publisher_id`) REFERENCES `sys_user` (`id`)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '通知公告表';
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '通知公告表';

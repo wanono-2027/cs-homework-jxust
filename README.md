@@ -164,6 +164,8 @@ docker compose up -d --build
 
 已在本机 Windows 11 + Docker Desktop（WSL2 后端，Docker Engine 29.10）实测：`docker compose up -d --build` 后 MySQL 健康检查通过，后端约 7 秒启动，三个容器均为运行状态，8081、8082 页面与接口可正常登录访问。首次构建会在容器内下载 Maven 依赖，耗时较长；如拉取基础镜像超时，可在 Docker Desktop 的 Docker Engine 配置中增加 `registry-mirrors`（例如 `https://docker.1ms.run`、`https://docker.m.daocloud.io`）后重启引擎。
 
+数据库脚本首部已加入 `SET NAMES utf8mb4`，容器字符集与排序规则统一为 `utf8mb4` / `utf8mb4_unicode_ci`，首次初始化即可正确导入中文数据。如果之前用旧脚本生成过数据卷并出现中文乱码，执行 `docker compose down -v` 后重新 `docker compose up -d`，让 MySQL 重新执行初始化脚本即可。
+
 ## 七、接口约定
 
 - 统一响应：`{ "code": 0, "message": "ok", "data": ... }`，`code` 非 0 表示业务失败
